@@ -1,0 +1,5 @@
+system,mode,rtx_a5000_sps,rtx_3090_sps,a5000_to_3090_ratio,hw_sm_ratio,hw_bw_ratio
+dhfr,PME_0.90nm_NVT,6795.85,8088.49,0.840,0.780,0.821
+dhfr,LJPME_0.70nm_NVT,6863.29,8389.26,0.818,0.780,0.821
+water_100k,PME_0.90nm_NVT,2182.14,2815.0,0.775,0.780,0.821
+water_100k,LJPME_0.70nm_NVT,2174.23,2822.0,0.770,0.780,0.821
