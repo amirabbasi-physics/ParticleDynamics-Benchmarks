@@ -2,7 +2,7 @@
 """
 Environment & CUDA.jl toolchain pre-flight check for ParticleDynamics benchmarks.
 
-Verifies that ParticleDynamics >= v1.0.5, CUDA.jl >= v6.5.1, and LLVM.jl >= v10.8
+Verifies that ParticleDynamics >= v1.2.0, CUDA.jl >= v6.5.1, and LLVM.jl >= v10.8
 are active before running GPU timings so stale Manifest.toml resolutions
 (e.g. CUDA.jl 6.4.2 / LLVM.jl 10.1.0, which cause 22-35% regressions on high-order
 spectral kernels) are caught immediately.
@@ -14,7 +14,7 @@ using Pkg
 using CUDA
 using ParticleDynamics
 
-const MIN_PD   = v"1.0.5"
+const MIN_PD   = v"1.2.0"
 const MIN_CUDA = v"6.5.1"
 const MIN_LLVM = v"10.8.0"
 
@@ -40,7 +40,7 @@ println("  GPU functional:   ", CUDA.functional())
 
 ok = true
 if pd_ver < MIN_PD
-    @error "ParticleDynamics v$(pd_ver) < required v$(MIN_PD). Update to tag v1.0.5 or newer."
+    @error "ParticleDynamics v$(pd_ver) < required v$(MIN_PD). Update to tag v1.2.0 or newer."
     ok = false
 end
 if cuda_ver < MIN_CUDA
@@ -63,4 +63,4 @@ end
 if !ok
     error("Environment check failed — see errors above before running benchmarks.")
 end
-println("\n[PASS] Environment matches the verified ParticleDynamics v1.0.5 + CUDA.jl 6.5.1 benchmark stack.")
+println("\n[PASS] Environment matches the verified ParticleDynamics v1.2.0 + CUDA.jl >= 6.5.1 benchmark stack.")
